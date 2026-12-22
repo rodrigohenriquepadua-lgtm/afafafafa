@@ -1,0 +1,12 @@
+{
+  "name": "davi-animation-studio",
+  "private": true,
+  "scripts": {
+    "audio": "python scripts/generate_audio.py && node song.js",
+    "video": "node engine/render.js video",
+    "mux": "node engine/render.js mux davi-menino-pastor",
+    "check": "node engine/render.js check davi-menino-pastor",
+    "verify": "node engine/render.js verify davi-menino-pastor",
+    "build": "npm run audio && npm run video && npm run mux && npm run check && npm run verify"
+  }
+}
