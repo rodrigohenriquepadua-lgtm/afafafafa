@@ -10,31 +10,45 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with:
-          node-version: 22
+        
+      with:
+        node-version: 22
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+
       - name: Instalar ferramentas
         run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg chromium
           python -m pip install --upgrade pip
           pip install -r requirements.txt
+
+      - name: Verificar ferramentas
+        run: |
+          which chromium
+          chromium --version
+          ffmpeg -version
+          node --version
+
       - name: Gerar áudio
         run: python scripts/generate_audio.py && node song.js
+
       - name: Renderizar quadros
         env:
           CHROME_PATH: /usr/bin/chromium
         run: node engine/render.js video
+
       - name: Montar MP4
         env:
           CHROME_PATH: /usr/bin/chromium
         run: node engine/render.js mux davi-menino-pastor
+
       - name: Verificar sincronização
         env:
           CHROME_PATH: /usr/bin/chromium
         run: node engine/render.js verify davi-menino-pastor --allow-unclear
+
       - name: Publicar artefatos
         uses: actions/upload-artifact@v4
         with:
@@ -43,3 +57,4 @@ jobs:
             out/davi-menino-pastor.mp4
           if-no-files-found: error
           retention-days: 14
+
